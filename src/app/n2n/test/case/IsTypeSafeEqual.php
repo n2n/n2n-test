@@ -52,7 +52,6 @@ class IsTypeSafeEqual extends Constraint {
 				$other,
 				$exporter->export($this->expected),
 				$exporter->export($other),
-				false,
 				'Failed asserting that two values are identical ' .
 				'(strict compare, object references are shown as error ' .
 				'for debugging reason, but ignored on check itself).'

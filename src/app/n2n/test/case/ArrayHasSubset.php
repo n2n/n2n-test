@@ -80,7 +80,6 @@ class ArrayHasSubset extends Constraint {
 					$other,
 					$exporter->export($this->expectedSubset),
 					$exporter->export($other),
-					false,
 					$this->failureReason
 			);
 		}
