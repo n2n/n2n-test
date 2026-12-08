@@ -133,6 +133,8 @@ class HttpTestEnv {
 
 class TestRequest {
 
+	private bool $csrfSettled = true;
+
 	/**
 	 * @param HttpContext $httpContext
 	 * @param SimpleRequest $simpleRequest
@@ -249,6 +251,11 @@ class TestRequest {
 		return $this;
 	}
 
+	function csrfSettled(bool $csrfSettled): static {
+		$this->csrfSettled = $csrfSettled;
+		return $this;
+	}
+
 	/**
 	 * @return TestResponse
 	 * @throws StatusException
@@ -266,6 +273,8 @@ class TestRequest {
 		$controllingPlan = $controllerRegistry
 				->createControllingPlan($this->httpContext, $this->simpleRequest->getCmdPath(),
 						$this->httpContext->getActiveSubsystemRule());
+
+		$controllingPlan->csrfSettled = $this->csrfSettled;
 
 		try {
 			$result = $controllingPlan->execute();
