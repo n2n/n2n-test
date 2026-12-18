@@ -51,6 +51,7 @@ use n2n\core\config\WebConfig;
 use n2n\core\config\RoutingConfig;
 use n2n\util\io\ob\OutputBuffer;
 use n2n\web\http\controller\SpecialViewRenderer;
+use n2n\util\ex\ExUtils;
 
 class HttpTestEnv {
 
@@ -118,15 +119,11 @@ class HttpTestEnv {
 		return new TestRequest($httpContext, $request);
 	}
 
-	/**
-	 * @param FsPath $fsPath
-	 * @return UploadDefinition
-	 */
-	function newUploadDefinitionFromFsPath(FsPath $fsPath) {
+	function newUploadDefinitionFromFsPath(FsPath $fsPath, ?string $fileName = null): UploadDefinition {
 		$tmpFile = tempnam(sys_get_temp_dir(), 'n2n-test');
-		IoUtils::putContents($tmpFile, IoUtils::getContents((string) $fsPath));
+		ExUtils::try(fn () => IoUtils::putContents($tmpFile, IoUtils::getContents((string) $fsPath)));
 
-		return new UploadDefinition(UPLOAD_ERR_OK, $fsPath->getName(), $tmpFile,
+		return new UploadDefinition(UPLOAD_ERR_OK, $fileName ?? $fsPath->getName(), $tmpFile,
 				mime_content_type((string) $fsPath), $fsPath->getSize());
 	}
 }
@@ -246,7 +243,7 @@ class TestRequest {
 	 * @param UploadDefinition[] $uploadDefinitions
 	 * @return \n2n\test\TestRequest
 	 */
-	function uploadDefinitions(array $uploadDefinitions) {
+	function uploadDefinitions(array $uploadDefinitions): static {
 		$this->simpleRequest->setUploadDefinitions($uploadDefinitions);
 		return $this;
 	}
