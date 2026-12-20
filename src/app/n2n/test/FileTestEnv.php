@@ -24,7 +24,7 @@ class FileTestEnv {
 		return $file;
 	}
 
-	private function tmpPngFile(string $fileName = 'sample.png'): File {
+	public function tmpPngFile(string $fileName = 'sample.png'): File {
 		$file = TestEnv::lookup(TmpFileManager::class)->createFile($fileName);
 		$img = imagecreatetruecolor(1, 1);
 		imagepng($img, (string) $file->getFileSource()->getFsPath());
